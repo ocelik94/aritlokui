@@ -35,6 +35,13 @@ local function WriteUnitFrames(ctx, g)
         u.borderSize = 1
         u.borderColor = { r = 0, g = 0, b = 0 }
     end
+    -- Combo points for rogues. On Forever EllesmereUI keeps a rogue's class
+    -- resource style apart from the other classes' and shows none until one
+    -- is picked (foreverRogueClassPowerStyle, EUI_UnitFrames_StockStyles.lua
+    -- UF_ForeverCPStyle, read from 9.8.4): the same modern pips the other
+    -- classes get by default. A style picked in EllesmereUI's options is kept.
+    local player = Sub(uf, "player")
+    if player.foreverRogueClassPowerStyle == nil then player.foreverRogueClassPowerStyle = "modern" end
     if not g then return true end
 
     local S = g.S
@@ -49,12 +56,13 @@ local function WriteUnitFrames(ctx, g)
     end
 
     -- Texts, as in ToxiUI: name above the bar on the outer side, a large
-    -- health percentage straddling the top edge on the inner side, level and
-    -- current health straddling the bottom edge. These are EllesmereUI's own
+    -- health percentage above the bar on the inner side (clear of the class
+    -- resource pips along the player frame's top edge), level and current
+    -- health straddling the bottom edge. These are EllesmereUI's own
     -- text tags. The name is 15, not ToxiUI's 22: in the wide font a two-word name
     -- still ran into the number at 18.
     local nameSize, bigSize, smallSize = S(15), S(34), S(14)
-    local nameY, bigY, lowY = half + S(14), half, -half
+    local nameY, bigY, lowY = half + S(14), half + S(17), -half
 
     p.leftTextContent, p.leftTextSize, p.leftTextX, p.leftTextY = "name", nameSize, S(6), nameY
     p.rightTextContent, p.rightTextSize, p.rightTextX, p.rightTextY = "perhpnosign", bigSize, -S(12), bigY
@@ -80,8 +88,8 @@ local function WriteUnitFrames(ctx, g)
 
     -- Target buffs and debuffs above the name and the big number: both sit on
     -- the frame's top edge (buffs from the left, debuffs from the right) and
-    -- are lifted clear of the texts. The name's top is about 23 above the bar.
-    local auraLift = S(28)
+    -- are lifted clear of the texts. The big number's top is about 34 above the bar.
+    local auraLift = S(40)
     t.buffAnchor, t.buffOffsetX, t.buffOffsetY = "topleft", 0, auraLift
     t.debuffAnchor, t.debuffOffsetX, t.debuffOffsetY = "topright", 0, auraLift
 
@@ -131,7 +139,12 @@ local function WriteUnitFrames(ctx, g)
     pos.targettarget = Center(miniX, g.frameY) -- right of the target, level with it
     pos.pet = Center(-miniX, g.frameY) -- left of the player, level with it
     pos.focus = Center(g.frameX, g.frameY - g.frameH - S(70)) -- 70 under the target
-    pos.classPower = Center(0, g.Y(463))
+    pos.classPower = Center(0, g.Y(463)) -- only used when unlocked in EllesmereUI
+    -- Class resource (combo points) along the player frame's top edge, part of
+    -- the frame: EllesmereUI's Forever default. Put back explicitly, since
+    -- 1.0.5 test builds unlocked it, and unlocked it did not show.
+    p.lockClassPowerToFrame = true
+    p.classPowerPosition = "above"
     return true
 end
 

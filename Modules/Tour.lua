@@ -43,7 +43,7 @@ local function BuildSteps()
     if db.bar.enabled then
         list[#list + 1] = {
             title = "Menu bar",
-            text = "Micro menu, durability, professions, gold and the clock. Right-click a profession for First Aid or Cooking. Hover the experience bar for rested experience; at max level it shows your watched reputation.",
+            text = "Micro menu, durability, free bag slots, professions, gold and the clock. Right-click a profession for First Aid or Cooking. Hover the experience bar for rested experience; at max level it shows your watched reputation.",
             target = function()
                 local h = ns.InfoBarHeight()
                 if db.bar.position == "TOP" then return 0, UIParent:GetHeight() - h, UIParent:GetWidth(), h end

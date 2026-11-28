@@ -45,7 +45,7 @@
 - **Compact bags** - EllesmereUI's compact view, opening as one bag
 - **Clean center layout** - player and target frames either side of a free center, with the power bar and cooldown manager in between
 - **Compact action bars** - three rows at the bottom center, two side blocks, and a mouse-over bar next to chat
-- **Menu bar** - a slim strip along the bottom edge with a fading backdrop: micro menu, a long experience bar with rested experience and kills / quests to level on hover (your watched reputation at max level), durability, clock, professions, gold and performance; right-click the professions for First Aid and Cooking
+- **Menu bar** - a slim strip along the bottom edge with a fading backdrop: micro menu, a long experience bar with rested experience and kills / quests to level on hover (your watched reputation at max level), durability, clock, professions, gold, free bag slots and performance; right-click the professions for First Aid and Cooking
 - **First-run tour** - a few short steps after installing point out the parts that are easy to miss
 - **Tidy screen edges** - chat bottom left; minimap, quest tracker, tooltip and damage / healing meters down the right
 - **Loot feed** - loot, money, reputation and skill-ups as short, fading rows beside the meters (EllesmereUI's own Loot Feed)

@@ -169,8 +169,8 @@ L["Reputation at max level"] = "Réputation au niveau maximum"
 L["At max level the bar shows the faction you watch in the reputation window."] =
     "Au niveau maximum, la barre affiche la faction suivie dans la fenêtre de réputation."
 L["Menu bar"] = "Barre de menu"
-L["Micro menu, durability, professions, gold and the clock. Right-click a profession for First Aid or Cooking. Hover the experience bar for rested experience; at max level it shows your watched reputation."] =
-    "Micro-menu, durabilité, métiers, or et horloge. Clic droit sur un métier pour Secourisme ou Cuisine. Survolez la barre d'expérience pour l'expérience de repos ; au niveau maximum, elle affiche la réputation suivie."
+L["Micro menu, durability, free bag slots, professions, gold and the clock. Right-click a profession for First Aid or Cooking. Hover the experience bar for rested experience; at max level it shows your watched reputation."] =
+    "Micro-menu, durabilité, emplacements de sac libres, métiers, or et horloge. Clic droit sur un métier pour Secourisme ou Cuisine. Survolez la barre d'expérience pour l'expérience de repos ; au niveau maximum, elle affiche la réputation suivie."
 L["Side bar"] = "Barre latérale"
 L["Twelve more action buttons next to the chat. They only show while the mouse is over them."] =
     "Douze boutons d'action de plus à côté du chat. Ils n'apparaissent que lorsque la souris les survole."

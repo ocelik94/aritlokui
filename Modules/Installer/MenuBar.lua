@@ -4,13 +4,16 @@ local addonName, ns = ...
 --  Installer step: the menu bar.
 --  Built by EllesmereUI's DataBars module from its own "Bottom Info Bar"
 --  template: icon micro menu, durability, clock, professions, gold, FPS,
---  latency and travel. It is only restyled here (no background of its own, so
+--  latency and travel, plus its Bags block for the free bag slots. It is only restyled here (no background of its own, so
 --  the fade in InfoBar.lua shows through), and its fixed-length XP block is
 --  swapped for the longer bar InfoBar.lua draws.
 --
 --  RETEST after an EllesmereUI update: the module publishes its functions
 --  only through EllesmereUI._ModuleNS, an internal registry, so every step is
---  checked and a miss just leaves the menu bar out.
+--  checked and a miss just leaves the menu bar out. Read from 9.8.4:
+--  CreateBar, AddBlock(barId, type) (appends and returns the block),
+--  GetProfile; the Bags block's settings value ("free" | "used" |
+--  "freeTotal" | "usedTotal"), showIcon, lowThreshold.
 -------------------------------------------------------------------------------
 
 local I = ns.Installer
@@ -68,6 +71,38 @@ local function Write(ctx)
                     end
                 end
             end
+        end
+        -- Free bag slots, right after gold: EllesmereUI's own Bags block
+        -- (Blocks/Bags.lua), counting the bags that take ordinary loot. The
+        -- number turns red below a few free slots; a click opens the bags.
+        -- Added when the bar has none; one already there is restyled and
+        -- moved next to gold (or to the end, on a bar without gold).
+        local bags, bagsAt
+        for i = 1, #cfg.blocks do
+            local block = cfg.blocks[i]
+            if type(block) == "table" and block.type == "bags" then
+                bags, bagsAt = block, i
+            end
+        end
+        if not bags and type(mod.AddBlock) == "function" and type(cfg.id) == "number" then
+            local ok, added = pcall(mod.AddBlock, cfg.id, "bags")
+            if ok and type(added) == "table" and cfg.blocks[#cfg.blocks] == added then
+                bags, bagsAt = added, #cfg.blocks
+            end
+        end
+        if bags then
+            table.remove(cfg.blocks, bagsAt)
+            local at = #cfg.blocks + 1
+            for i = 1, #cfg.blocks do
+                local block = cfg.blocks[i]
+                if type(block) == "table" and block.type == "gold" then at = i + 1 end
+            end
+            table.insert(cfg.blocks, at, bags)
+            bags.contentGapL, bags.contentGapR = 40, 40
+            if type(bags.settings) ~= "table" then bags.settings = {} end
+            bags.settings.value = "free"
+            bags.settings.showIcon = true
+            bags.settings.lowThreshold = 5
         end
         -- EllesmereUI's XP block is only as long as its label plus 40 and has
         -- no length setting, so it is taken out in favor of the bar drawn in

@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.5
+
+- Bag space on the menu bar: free bag slots, next to gold. The number turns red when fewer than five slots are left; click it to open your bags
+- Fixed: action bar 5 (the block right of the main bars) could not be seen until a spell was put on it; empty slots now show on every bar
+- Fixed: rogues had no combo points; they now show as pips along the top of the player frame, like the other classes' resources
+- The big health number on the player and target frames now sits above the bar, next to the name, instead of on its top edge, so the combo points no longer run through it. Target buffs and debuffs move up with it
+
+Run `/aui install` again to apply these.
+
 ## 1.0.4
 
 - Nameplates: a quest mob's objective text (2/6, 40%) now shows to the right of the bar instead of on its top-left corner, where it ran into the name
