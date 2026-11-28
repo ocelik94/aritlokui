@@ -35,10 +35,11 @@
 ## Features
 
 - **Gradient unit frames** - class-colored bars that run from a deep left end to a bright right end, on health, power and cast bars; the pet frame in a darker shade of your class color
+- **Short names** - long names on the unit frames (player, target, focus, pet, target of target, focus target, boss) keep the first word and end in a dot ("Rattlecage Skel.")
 - **Two themes** - Gradient (default) and Dark
 - **Accent color** - your class color on every character, or one fixed color of your choice
 - **Frame shape** - rectangle, leaf (two opposite corners rounded, the default) or rounded corners on unit frames, party and raid frames and nameplates
-- **Party, raid frames and nameplates** in the same flat look as the unit frames, with the same gradients on party and raid health bars; nameplates show the level in its difficulty color and your threat in percent
+- **Party, raid frames and nameplates** in the same flat look as the unit frames, with the same gradients on party and raid health bars; nameplates show the level in its difficulty color, your threat in percent and your combo points on the target
 - **Party and raid frames** - at the left edge, or at the bottom, centered above the action bars
 - **AFK screen** - while you are away, the interface fades out and your character, time away and the clock are shown
 - **One window color** - bags, the Blizzard windows EllesmereUI skins, and tooltips share one dark background
@@ -54,6 +55,7 @@
 - **Out-of-combat hiding** - choose whether action bars, pet bar, unit frames and meters hide outside combat
 - **RestedXP Guides** - adds an "AritlokUI" theme to RestedXP: guide window, arrow, map pins and tooltips in your accent color and interface font
 - **BugSack** - its error window in the AritlokUI look, with caught errors mentioned in chat
+- **Edit Mode layout** - an "AritlokUI" Blizzard Edit Mode layout for the frames EllesmereUI leaves to Edit Mode (micro menu, bags bar, buffs and the like); switching it off goes back to your earlier layout
 - **Questie** - when Questie is loaded, its quest tracker can take the place of EllesmereUI's, in the same font and spot
 - **Pixel-perfect scale** - one UI unit per screen pixel (0.5333 at 2560 × 1440)
 - **Monaspace Neon** font, with Argon bundled as an alternative
@@ -101,7 +103,7 @@ World of Warcraft: Forever, interface `16001`.
 ## Known limits
 
 - Bundled layout values are tuned on a 2560 × 1440 screen. Everything is scaled to your screen height, but other aspect ratios are less tested.
-- Unit names are not gradient-colored: that would mean altering the name text, which this addon never touches.
+- Unit names are not gradient-colored: the only change AritlokUI makes to the name text is shortening long names (Names.lua).
 - The menu bar is built through an internal EllesmereUI table. If an EllesmereUI update changes it, the installer leaves the menu bar out and says so.
 - The pixel-perfect UI scale is account-wide in EllesmereUI, so it also applies to your other profiles.
 - Action buttons are 36 × 29 rather than a flatter shape, because that is the flattest EllesmereUI draws without stretching the icons.
@@ -156,6 +158,7 @@ Before tagging, update `## Version:` in `AritlokUI.toc`, `ns.VERSION` in `Core/C
 | `Modules/RestedXP.lua` | the theme registered with RestedXP Guides |
 | `Modules/BugSack.lua` | the AritlokUI look for BugSack's window |
 | `Modules/Professions.lua` | right-click on the menu bar's profession buttons |
+| `Modules/Names.lua` | shorter names on the unit frames |
 | `Modules/AFK.lua` | the AFK screen |
 | `Modules/Tour.lua` | the first-run tour |
 | `Modules/Options.lua` | settings page, slash command, addon compartment entry |
@@ -169,6 +172,7 @@ Before tagging, update `## Version:` in `AritlokUI.toc`, `ns.VERSION` in `Core/C
 | `Modules/Installer/RightEdge.lua` | minimap, quest tracker, tooltip, meters |
 | `Modules/Installer/Combat.lua` | what is hidden out of combat |
 | `Modules/Installer/Addons.lua` | settings for other addons (Questie, RestedXP, BugSack) |
+| `Modules/Installer/EditMode.lua` | the AritlokUI Edit Mode layout |
 | `Modules/Installer/Wizard.lua` | the installer window |
 | `Media/` | textures and fonts used in game |
 | `scripts/` | repository checks run by CI (left out of releases) |

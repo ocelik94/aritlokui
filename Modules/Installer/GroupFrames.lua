@@ -26,7 +26,9 @@ local addonName, ns = ...
 --      (EUI_Nameplates_Overlays.lua), questTextSlot, classificationSlot
 --      (default "topleft"), classificationHideQuest,
 --      replaceQuestIconWithObjective (EUI_Nameplates_Layout.lua Legacy,
---      QuestTextSlot).
+--      QuestTextSlot), showClassPower, classPowerPos ("bottom" | "top"),
+--      classPowerShape, classPowerClassColors, classPowerBorder(Size, Color)
+--      (EUI_Nameplates_ClassPower.lua; Forever: rogue and druid only).
 --  Textures are stored as "sm:<LibSharedMedia name>", which both resolve
 --  through EllesmereUI.ResolveTexturePath.
 -------------------------------------------------------------------------------
@@ -94,6 +96,18 @@ local function WriteNameplates(ctx)
         np.questTextSlot = questSlot
     end
     if questSlot == "topleft" or questSlot == "topright" then np.questTextSlot = "right" end
+    -- Combo points on the target's plate too, where a melee player looks; the
+    -- player frame keeps its own. Below the bar, clear of the name, the quest
+    -- text and Questie's icon; EllesmereUI moves the cast bar under them. On
+    -- Forever only rogues and druids in cat form have them, so other classes
+    -- see nothing.
+    np.showClassPower = true
+    np.classPowerPos = "bottom"
+    np.classPowerShape = "rectangle"
+    np.classPowerClassColors = true
+    np.classPowerBorder = true
+    np.classPowerBorderSize = 1
+    np.classPowerBorderColor = { r = 0, g = 0, b = 0, a = 1 }
     return true
 end
 

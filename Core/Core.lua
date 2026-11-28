@@ -5,7 +5,7 @@ local addonName, ns = ...
 --  event frame with its handler table, and the combat queue.
 -------------------------------------------------------------------------------
 
-ns.VERSION = "1.0.5"
+ns.VERSION = "1.1.0"
 ns.TAG = "|cff18a8ffAritlok|r|cffffffffUI|r"
 
 -- Interface number this addon was written against. RETEST when the TOC number
@@ -135,6 +135,7 @@ ns.defaults = {
             questie = true,
             restedxp = true,
             bugsack = true,
+            editmode = true, -- the AritlokUI Edit Mode layout (Modules/Installer/EditMode.lua)
         },
         -- Hidden while out of combat; one key per entry in
         -- ns.Installer.combatOptions.
@@ -155,6 +156,7 @@ ns.defaults = {
     installed = false,
     wizardSeen = false, -- the installer has been shown once on this account
     lootFeedOn = false, -- the installer switched EllesmereUI's Loot Feed on
+    -- editModeBefore: the Edit Mode layout active before the installer's, by name (unset until then)
     tourSeen = false, -- the first-run tour has been shown (Modules/Tour.lua)
     bugSackSkin = false, -- the installer gave BugSack's window the AritlokUI look (Modules/BugSack.lua)
     xpGains = {}, -- last kill and quest experience, by character GUID (Modules/XPGains.lua)

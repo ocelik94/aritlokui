@@ -65,14 +65,22 @@ local function WriteUnitFrames(ctx, g)
     local nameY, bigY, lowY = half + S(14), half + S(17), -half
 
     p.leftTextContent, p.leftTextSize, p.leftTextX, p.leftTextY = "name", nameSize, S(6), nameY
-    p.rightTextContent, p.rightTextSize, p.rightTextX, p.rightTextY = "perhpnosign", bigSize, -S(12), bigY
+    -- The big number is the bare percentage ([hp:pct], EllesmereUI's custom
+    -- text): its "perhpnosign" content writes OFFLINE or DEAD there instead,
+    -- far too wide at this size and on top of the name, while the small
+    -- health text below says the same. The status shows once, down there.
+    -- (Custom content and <slot>CustomFormat: EUI_UnitFrames_Text.lua
+    -- ContentToZone, read from 9.8.4.)
+    p.rightTextContent, p.rightTextSize, p.rightTextX, p.rightTextY = "custom", bigSize, -S(12), bigY
+    p.rightTextCustomFormat = "[hp:pct]"
     p.leftTextClassColor, p.rightTextClassColor = true, false
     p.extraTextContent, p.extraTextAlign, p.extraTextSize = "level", "left", smallSize
     p.extraTextX, p.extraTextY = S(22), lowY
     p.centerTextContent, p.centerTextSize = "curhpshort", smallSize
     p.centerTextX, p.centerTextY = g.frameW / 2 - S(40), lowY
 
-    t.leftTextContent, t.leftTextSize, t.leftTextX, t.leftTextY = "perhpnosign", bigSize, S(12), bigY
+    t.leftTextContent, t.leftTextSize, t.leftTextX, t.leftTextY = "custom", bigSize, S(12), bigY
+    t.leftTextCustomFormat = "[hp:pct]"
     t.rightTextContent, t.rightTextSize, t.rightTextX, t.rightTextY = "name", nameSize, -S(6), nameY
     t.leftTextClassColor, t.rightTextClassColor = false, true
     t.extraTextContent, t.extraTextAlign, t.extraTextSize = "level", "right", smallSize

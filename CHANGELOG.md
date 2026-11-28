@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.0
+
+- Edit Mode layout: a new "Blizzard Edit Mode" switch on the installer's other addons page adds an "AritlokUI" Edit Mode layout and makes it active. It places the Blizzard frames EllesmereUI leaves to Edit Mode, such as the micro menu, bags bar and buffs. Switched off, your earlier layout is active again
+- Questie: its quest icon on the target frame (the sword on a mob to kill) moves just outside the frame's right edge, level with the name, instead of on top of the name
+- Combo points on the target's nameplate as well, below its bar, in the class color with a thin black border (rogues and druids in cat form). The player frame keeps its own
+- Shorter names on the unit frames (player, target, focus, pet, target of target, focus target, boss; not nameplates): a name longer than 16 characters keeps its first word and is cut after that, ending in a dot ("Rattlecage Skel."). At least the first letter of the second word always shows
+- Fixed: an offline or dead player filled the big health number with OFFLINE or DEAD, across the name, and the small health text said it again. The big number now shows only the percentage; the status shows once, in the small text
+
+Run `/aui install` again for the Edit Mode layout, the Questie icon, the nameplate combo points and the health number.
+
 ## 1.0.5
 
 - Bag space on the menu bar: free bag slots, next to gold. The number turns red when fewer than five slots are left; click it to open your bags

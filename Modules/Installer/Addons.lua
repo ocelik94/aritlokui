@@ -7,10 +7,12 @@ local addonName, ns = ...
 --  and only writes that addon's own saved settings; everything takes effect
 --  with the reload at the end of the install.
 --
---  Covered so far: Questie, RestedXP Guides and BugSack.
+--  Covered so far: Questie, RestedXP Guides and BugSack, and Blizzard's Edit
+--  Mode (EditMode.lua adds its entry).
 --
 --  RETEST after a Questie update: the setting names below were read from
---  Questie's source as installed, and it is reached through the global it
+--  Questie's source as installed (target frame icon: nameplateTargetFrameX,
+--  nameplateTargetFrameY, nameplateTargetFrameScale), and it is reached through the global it
 --  publishes (`Questie`).
 --
 --  RETEST after a RestedXP update: `activeTheme` in its settings profile
@@ -74,6 +76,16 @@ I.addons = {
                 q.trackerSetpoint = "TOPRIGHT"
                 q.TrackerLocation = { "TOPRIGHT", "UIParent", "TOPRIGHT", -g.S(4), -g.S(346) }
                 q.trackerLocked = true
+                -- The quest icon on the target frame (a sword for a mob to
+                -- kill): Questie puts it 30 in from the frame's right edge,
+                -- on top of the name. It moves just outside the right edge,
+                -- level with the name, above the target-of-target frame.
+                -- Questie anchors its RIGHT to the frame's RIGHT, offset
+                -- nameplateTargetFrameX / Y; the icon is 16 x scale square
+                -- (QuestieNameplate.lua GetTargetFrameIconFrame).
+                local scale = tonumber(q.nameplateTargetFrameScale) or 1.7
+                q.nameplateTargetFrameX = 16 * scale + g.S(4)
+                q.nameplateTargetFrameY = g.frameH / 2 + g.S(14) -- the name's line (UnitFrames.lua)
             end
             ctx:Done("Questie quest tracker in place of EllesmereUI's")
         end,

@@ -223,6 +223,15 @@ L["Loot, reputation and skill-ups, fading out."] = "Beute, Ruf und Fertigkeitsan
 L["loot feed by the meters"] = "Beute-Feed bei den Metern"
 L["loot feed switched off"] = "Beute-Feed ausgeschaltet"
 L["loot feed (EllesmereUI Forever Essentials is not loaded)"] = "Beute-Feed (EllesmereUI Forever Essentials ist nicht geladen)"
+L["Blizzard Edit Mode"] = "Blizzard-Bearbeitungsmodus"
+L["Edit Mode layout"] = "Bearbeitungsmodus-Layout"
+L["Places the Blizzard frames EllesmereUI leaves."] = "Platziert die Blizzard-Fenster, die EllesmereUI übrig lässt."
+L["Edit Mode layout back to %s"] = "Bearbeitungsmodus-Layout wieder %s"
+L["Edit Mode layout (this EllesmereUI version cannot import one)"] =
+    "Bearbeitungsmodus-Layout (diese EllesmereUI-Version kann keins importieren)"
+L["Edit Mode layout (Edit Mode is not ready yet, try again after a reload)"] =
+    "Bearbeitungsmodus-Layout (der Bearbeitungsmodus ist noch nicht bereit, nach einem Neuladen erneut versuchen)"
+L["Edit Mode layout (it could not be imported)"] = "Bearbeitungsmodus-Layout (konnte nicht importiert werden)"
 L["Kills to level"] = "Kills bis zur Stufe"
 L["Quests to level"] = "Quests bis zur Stufe"
 L["~%d (%s each)"] = "~%d (je %s)"

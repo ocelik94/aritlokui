@@ -4,7 +4,7 @@ local addonName, ns = ...
 --  Right-click on the menu bar's two profession buttons: the first opens
 --  First Aid, the second Cooking (left-click still opens the profession
 --  itself). EllesmereUI's DataBars has no setting for the right-click, so this
---  is the one place that reaches into frames EllesmereUI built:
+--  is one of the two places (with Names.lua) that reach into frames EllesmereUI built:
 --
 --    * a post-hook on each button's OnClick (HookScript), which opens the
 --      profession window the same way EllesmereUI's own left-click does
