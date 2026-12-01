@@ -11,15 +11,15 @@ local addonName, ns = ...
 --  health color mode). Nameplates have no dark mode, so they keep their
 --  reaction colors in both themes.
 --
---  RETEST after an EllesmereUI update (read from 9.8.4): both modules keep
+--  RETEST after an EllesmereUI update (read from 10.0): both modules keep
 --  their settings flat in their own table under the profile's addons.
---    EllesmereUIRaidFrames (EllesmereUIRaidFrames.lua, defaults ~l.430-524):
+--    EllesmereUIRaidFrames (EllesmereUIRaidFrames.lua, defaults ~l.333-845):
 --      healthBarTexture, healthBarOpacity, healthColorMode ("class" | "dark"
 --      | ...), customBgColor, bgClassColored, bgDarkness (background alpha,
 --      0-100), borderSize, borderColor, borderAlpha. Party frames read the
 --      same keys while their health bar section is synced with raid (the
 --      default).
---    EllesmereUINameplates (EllesmereUINameplates.lua, defaults ~l.485-630):
+--    EllesmereUINameplates (EllesmereUINameplates.lua, defaults ~l.178-620):
 --      healthBarTexture, bgColor, bgAlpha (0-1), showBorder, borderSize,
 --      borderColor, levelDifficultyColor(Friendly), textSlotLeft, threatPctEnabled,
 --      threatPctMode, threatPctPosition, threatPctColorByThreat
@@ -46,6 +46,9 @@ local function WriteRaidFrames(ctx)
     rf.customBgColor = BarBackground()
     rf.bgClassColored = false
     rf.bgDarkness = 90
+    rf.borderTexture = "solid" -- also after an EllesmereUI 10.0 theme
+    rf.borderClassColored = false
+    rf.borderSizePx = nil
     rf.borderSize = 1
     rf.borderColor = { r = 0, g = 0, b = 0 }
     rf.borderAlpha = 1
@@ -58,6 +61,7 @@ local function WriteNameplates(ctx)
     np.healthBarTexture = ns.FLAT_KEY
     np.bgColor = BarBackground()
     np.bgAlpha = 0.9
+    np.customBorderEnabled = false -- when on, it replaces the plain border below
     np.showBorder = true
     np.borderSize = 1
     np.borderColor = { r = 0, g = 0, b = 0 }
@@ -141,7 +145,7 @@ I.AddStep({
 --  The values it replaces are kept (AritlokUIDB.groupsBefore) and put back
 --  when Left is chosen again and the installer runs.
 --
---  RETEST after an EllesmereUI update (read from 9.8.4):
+--  RETEST after an EllesmereUI update (read from 10.0):
 --    raid: unlockPos {point, relPoint, x, y} on UIParent, the TOP LEFT of the
 --      20-player footprint (EUI_RaidFrames_Reload.lua _RFBaseTopLeft);
 --      frameWidth, frameHeight, unitGrowth, groupGrowth.

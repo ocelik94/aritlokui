@@ -44,7 +44,7 @@ local PET_FRAME = "EllesmereUIUnitFrames_Pet"
 --  frames without gradients. The buttons are secure, so the overlays are only
 --  added outside combat; overlays already there keep following the fill.
 --
---  RETEST after an EllesmereUI update (read from 9.8.4):
+--  RETEST after an EllesmereUI update (read from 10.0):
 --  EllesmereUI._ModuleNS.EllesmereUIRaidFrames with _partyAllButtons
 --  (EUI_RaidFrames_Party.lua), _internals.allButtons
 --  (EllesmereUIRaidFrames.lua) and GetFFD(button).health, a StatusBar

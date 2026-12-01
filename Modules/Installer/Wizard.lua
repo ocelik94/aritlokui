@@ -1202,20 +1202,18 @@ end
 -- EllesmereUI's own first-run pickers quiet until a profile import stamps
 -- them done, and this installer copies a profile instead of importing one.
 local offered = false
--- EllesmereUI's own first-run windows come first. On a fresh EllesmereUI
--- install it shows a module picker (which always ends in a reload) and, on
--- Forever, a style picker on the login after. While either is due this window
--- waits: it checks again every few seconds and opens once they are done,
--- which may be a login or two later. The installer also needs the profile
--- data EllesmereUI only writes after that first run.
+-- EllesmereUI's own first-run windows come first: its setup wizard (which
+-- ends in a reload) and its one-time 10.0 announcement (ns.EllesmereUIWindowDue,
+-- Core.lua). While one is due this window waits: it checks again every few
+-- seconds and opens once they are done, which may be a login later. The
+-- installer also needs the profile data EllesmereUI only writes after that
+-- first run.
 --
--- RETEST after an EllesmereUI update (read from 9.8.4,
--- EllesmereUI_FirstInstall.lua and EllesmereUI_StyleChoicePopup.lua):
--- EllesmereUI._firstInstallPending (module picker due this session) and
--- EllesmereUIDB.styleChoicePending (style picker due).
+-- RETEST after an EllesmereUI update (read from 10.0,
+-- EllesmereUI_SetupWizard.lua): EllesmereUIDB.styleChoicePending is still
+-- read for a setup left half done.
 local function EllesmereUIFirstRunDue()
-    local eui = _G.EllesmereUI
-    if type(eui) == "table" and eui._firstInstallPending then return true end
+    if ns.EllesmereUIWindowDue() then return true end
     local db = _G.EllesmereUIDB
     if type(db) ~= "table" or db.styleChoicePending then return true end
     return type(db.profiles) ~= "table" or next(db.profiles) == nil

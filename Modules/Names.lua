@@ -16,7 +16,7 @@ local addonName, ns = ...
 --  is touched; a secret name or text is left as it is. The frames are not
 --  protected and nothing is hooked on EllesmereUI itself.
 --
---  RETEST after an EllesmereUI update (read from 9.8.4): the frames are named
+--  RETEST after an EllesmereUI update (read from 10.0): the frames are named
 --  "EllesmereUIUnitFrames_<Unit>" (EUI_UnitFrames_Init.lua, SpawnUnitFrame:
 --  Player, Target, Focus, Pet, TargetTarget, FocusTarget, Boss1-5), their text
 --  strings are frame.LeftText / RightText / CenterText / ExtraText

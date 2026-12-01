@@ -10,7 +10,7 @@ local addonName, ns = ...
 --
 --  RETEST after an EllesmereUI update: the module publishes its functions
 --  only through EllesmereUI._ModuleNS, an internal registry, so every step is
---  checked and a miss just leaves the menu bar out. Read from 9.8.4:
+--  checked and a miss just leaves the menu bar out. Read from 10.0:
 --  CreateBar, AddBlock(barId, type) (appends and returns the block),
 --  GetProfile; the Bags block's settings value ("free" | "used" |
 --  "freeTotal" | "usedTotal"), showIcon, lowThreshold.

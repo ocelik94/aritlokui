@@ -10,7 +10,7 @@ local addonName, ns = ...
 --  bar) are secure frames. The tour only starts out of combat and ends when
 --  combat starts.
 --
---  RETEST after an EllesmereUI update (read from 9.8.4): the side bar is
+--  RETEST after an EllesmereUI update (read from 10.0): the side bar is
 --  EllesmereUI's action bar frame "EABBar_Bar6"
 --  (EUI_ActionBars_Bars.lua: "EABBar_" .. key).
 -------------------------------------------------------------------------------
@@ -244,8 +244,20 @@ ns.On("PLAYER_ENTERING_WORLD", function()
     offered = true
     local db = ns.db
     if not db or not db.installed or db.tourSeen then return end
-    -- After EllesmereUI has placed its bars.
-    if C_Timer and C_Timer.After then C_Timer.After(5, function() ns.RunOutOfCombat(ns.StartTour) end) end
+    -- After EllesmereUI has placed its bars, and once its own login windows
+    -- (setup wizard, 10.0 announcement) are closed.
+    if not (C_Timer and C_Timer.After) then return end
+    local tries = 0
+    local function Try()
+        if ns.db.tourSeen then return end
+        if ns.EllesmereUIWindowDue() then
+            tries = tries + 1
+            if tries < 100 then C_Timer.After(3, Try) end
+            return
+        end
+        ns.RunOutOfCombat(ns.StartTour)
+    end
+    C_Timer.After(5, Try)
 end)
 
 ns.On("PLAYER_REGEN_DISABLED", function() ns.StopTour() end)

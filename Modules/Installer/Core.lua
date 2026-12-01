@@ -31,7 +31,7 @@ ns.Installer = I
 I.SHARED_PROFILE = "AritlokUI"
 
 -- The EllesmereUI version the setting keys were read from.
-I.TESTED_EUI = "9.8.4"
+I.TESTED_EUI = "10.0"
 
 I.GAP = 6
 
@@ -95,7 +95,7 @@ function I.Hide(bar)
     bar.alwaysHidden = true
 end
 
--- "9" from "9.8.4": the major part of a version. Minor and patch releases
+-- "10" from "10.0": the major part of a version. Minor and patch releases
 -- are expected to keep the settings the installer writes.
 local function Major(version)
     if type(version) ~= "string" then return nil end
@@ -103,7 +103,7 @@ local function Major(version)
 end
 
 -- Installed EllesmereUI version, the tested one, and whether they share
--- their major part (any 9.x matches 9.8.4).
+-- their major part (any 10.x matches 10.0).
 function I.EUIVersion()
     local eui = _G.EllesmereUI
     local current = type(eui) == "table" and eui.VERSION or nil

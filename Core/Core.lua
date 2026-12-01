@@ -5,7 +5,7 @@ local addonName, ns = ...
 --  event frame with its handler table, and the combat queue.
 -------------------------------------------------------------------------------
 
-ns.VERSION = "1.1.0"
+ns.VERSION = "1.1.1"
 ns.TAG = "|cff18a8ffAritlok|r|cffffffffUI|r"
 
 -- Interface number this addon was written against. RETEST when the TOC number
@@ -209,6 +209,29 @@ eventFrame:SetScript("OnEvent", function(_, event, ...)
         list[i](...)
     end
 end)
+
+-------------------------------------------------------------------------------
+--  EllesmereUI's own login windows
+--  True while one of them is up or due: its setup wizard (a full-screen
+--  window on a fresh install, a new profile or a resumed setup) or its
+--  one-time 10.0 announcement, whose dimmer covers the screen and takes the
+--  clicks. The installer window and the tour wait for them.
+--
+--  RETEST after an EllesmereUI update (read from 10.0): _firstInstallPending,
+--  _setupWizardDue, _styleChoicePending and EllesmereUIDB.setupWizardPending
+--  (EllesmereUI_SetupWizard.lua), _release10IntroPending and the frame
+--  EUIRelease10IntroDimmer (EllesmereUI_Release10Popup.lua).
+-------------------------------------------------------------------------------
+function ns.EllesmereUIWindowDue()
+    local eui = _G.EllesmereUI
+    if type(eui) == "table" then
+        if eui._firstInstallPending or eui._setupWizardDue or eui._styleChoicePending or eui._release10IntroPending then return true end
+    end
+    local db = _G.EllesmereUIDB
+    if type(db) == "table" and db.setupWizardPending then return true end
+    local dimmer = _G.EUIRelease10IntroDimmer
+    return type(dimmer) == "table" and dimmer.IsShown and dimmer:IsShown() or false
+end
 
 -------------------------------------------------------------------------------
 --  Combat queue

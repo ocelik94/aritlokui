@@ -16,15 +16,25 @@ local function StyleBar(b, g)
         b.buttonWidth = g.btnW -- square base size ...
         b.buttonHeight = g.btnW
         b.buttonShape = "cropped" -- ... drawn at 80% height, icon cropped not stretched
+        b.iconCropPercent = 10 -- 10% off top and bottom: the 80% the layout counts on
         b.buttonPadding = g.pad
     end
+    -- A plain 1 px black edge. Since EllesmereUI 10.0 the edge is drawn from
+    -- borderTexture and borderThickness (borderEnabled and borderSize are
+    -- only kept in step for its options); an Appearance theme may have left
+    -- a textured, thicker, rounded or gradient one.
+    b.borderTexture = "solid"
+    b.borderThickness = "thin"
+    b.borderThicknessPx = nil
+    b.borderCornerRadius = nil
+    b.borderGradientEnabled = false
     b.borderEnabled = true
     b.borderSize = 1
     b.borderColor = { r = 0, g = 0, b = 0, a = 1 }
     b.borderClassColor = false
     -- Empty slots stay visible, so a bar is there to drag spells onto.
     -- EllesmereUI copies Blizzard's Edit Mode "Always Show Buttons" when it
-    -- first takes a bar over (EUI_ActionBars_Bars.lua, read from 9.8.4), and
+    -- first takes a bar over (EUI_ActionBars_Bars.lua, read from 10.0), and
     -- with it off a bar with no spells on it cannot be seen at all.
     b.alwaysShowButtons = true
 end
@@ -108,6 +118,7 @@ local function Write(ctx, g)
     -- cast bar instead (which hangs 10 under the frame and is 24 tall).
     local pet = Sub(bars, "PetBar")
     pet.buttonShape = "cropped"
+    pet.iconCropPercent = 10
     pet.orientation = "horizontal"
     local gapLeft = g.chatX + g.chatW + g.S(14) + sideW -- right edge of the side bar, from the screen's left
     local gapRight = g.uiW / 2 - blockX - blockW / 2 -- left edge of the bar 4 block

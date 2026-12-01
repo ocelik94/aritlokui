@@ -9,6 +9,21 @@ local addonName, ns = ...
 
 ns.changelog = {
     {
+        version = "1.1.1",
+        items = {
+            "Works with EllesmereUI 10.0, now the tested version (no more red cross in the installer).",
+            "Window color: set through EllesmereUI 10.0's new Background Style (Custom Color), so it reaches every skinned "
+                .. "window again, the new ones included.",
+            "The installer and the first-run tour wait until EllesmereUI's setup wizard and its 10.0 announcement are "
+                .. "closed, instead of opening underneath them.",
+            "Borders: action bars, unit frames, party and raid frames and nameplates get their plain 1-pixel black edge "
+                .. "back even after one of EllesmereUI's new Appearance themes, and the cropped action buttons keep their "
+                .. "height.",
+            "Unit frames all follow the Dark theme switch again after EllesmereUI's dark mode was used.",
+        },
+        note = "Run /aui install again to apply these.",
+    },
+    {
         version = "1.1.0",
         items = {
             'Edit Mode layout: a new "Blizzard Edit Mode" switch on the installer\'s other addons page adds an "AritlokUI" '

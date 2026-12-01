@@ -19,7 +19,7 @@ local addonName, ns = ...
 --  buttons, so attributes are only written outside combat. No snippet, no
 --  state driver; nothing happens without the player's own click.
 --
---  RETEST after an EllesmereUI update (read from 9.8.4,
+--  RETEST after an EllesmereUI update (read from 10.0,
 --  EllesmereUIDataBars/Blocks/Profession.lua and Shared.lua): the buttons are
 --  named "EllesmereUIDataBarsProf<n>_EDB<bar id>_<block id>", and a block of
 --  type "profession" holds the two primary professions.

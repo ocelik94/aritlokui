@@ -67,7 +67,7 @@
 
 ### Required AddOns
 
-- [EllesmereUI](https://github.com/EllesmereGaming/EllesmereUI)
+- [EllesmereUI](https://github.com/EllesmereGaming/EllesmereUI) 10.x (tested with 10.0)
 
 AritlokUI styles and arranges these EllesmereUI modules, so keep them enabled:
 

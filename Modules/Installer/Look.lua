@@ -51,7 +51,7 @@ I.AddStep({
 -- EllesmereUI.SetActiveProfileAccent(custom, useClass) stores the choice in
 -- the ACTIVE profile (euiAccent.custom / euiAccent.useClass; useClass wins
 -- over custom, so it is passed as false for a fixed color) and applies
--- nothing by itself; RefreshAccent repaints live. Read from 9.8.4,
+-- nothing by itself; RefreshAccent repaints live. Read from 10.0,
 -- EllesmereUI_UICore.lua.
 function I.ApplyAccent(eui)
     if type(eui) ~= "table" or not (eui.SetActiveProfileAccent and eui.RefreshAccent) then return false end
@@ -133,73 +133,23 @@ I.AddStep({
 --  One background color (ns.PANEL) for every window: the bags, every Blizzard
 --  window EllesmereUI skins, and tooltips.
 --
---  Windows: EllesmereUI skins each one in one of two styles, its textured
---  "EllesmereUI" look or a flat "Modern" one, and every Modern window takes
---  one shared color. So each skinned window is switched to Modern and that
---  color is set. A window set to Blizzard's own look, or with its skin off,
---  is left alone.
+--  Windows: EllesmereUI skins them and gives them one shared background,
+--  either its own textured one or a custom color. The custom color is picked
+--  and set. Which windows are skinned, and a window set to Blizzard's own
+--  look, is left as it is.
 --
 --  These window and tooltip settings are account-wide in EllesmereUI (the top
 --  level of EllesmereUIDB, shared by every profile), like the UI scale; the
 --  bag settings are synced across profiles by EllesmereUI.
 --
---  RETEST after an EllesmereUI update (read from 9.8.4): the window keys are
---  WINDOW_ENABLE_KEYS in EllesmereUIBlizzardSkin.lua, which it does not
---  publish, so they are copied here. A key missing from this list just keeps
---  its current look; one that no longer exists is ignored by EllesmereUI.
---  Settings: blizzWindowSkinStyles, blizzWindowModernDefault (WindowEngine),
+--  RETEST after an EllesmereUI update (read from 10.0): blizzWindowBackground
+--  ("eui" | "custom") and blizzWindowLegacyBackgrounds (per-window leftovers
+--  of 9.x, cleared) as the Window Skins page's Background Style writes them
+--  (EUI_BlizzardSkin_Options.lua), read by BlizzWindowCustomBackground
+--  (EUI_BlizzardSkin_Core.lua); blizzWindowModernDefault, the color;
 --  tooltipBgColor / tooltipBgOpacity (0-1, EllesmereUI.lua GetTooltipBg),
 --  bagBgColor / bagBgOpacity (0-100, EUI_Bags_Shared.lua).
 -------------------------------------------------------------------------------
-local WINDOWS = {
-    "charsheet",
-    "inspect",
-    "lfg",
-    "greatvault",
-    "collections",
-    "playerspells",
-    "adventureguide",
-    "professionsbook",
-    "guild",
-    "calendar",
-    "achievements",
-    "mail",
-    "catalyst",
-    "socket",
-    "itemupgrade",
-    "loot",
-    "loottoast",
-    "bnettoast",
-    "lootroll",
-    "loothistory",
-    "groupinvite",
-    "readycheck",
-    "micromenu",
-    "housing",
-    "professions",
-    "worldmap",
-    "dressup",
-    "transmog",
-    "merchant",
-    "auctionhouse",
-    "macros",
-    "settings",
-    "addonlist",
-    "craftorders",
-    "trainer",
-    "gossip",
-    "quest",
-    "inspectrecipe",
-    "delves",
-    "socialui",
-    "queuestatus",
-    "delvepicker",
-    "playerchoice",
-    "trade",
-    "bagbar",
-    "legacysystem",
-}
-
 local function Color(a) return { r = ns.PANEL.r, g = ns.PANEL.g, b = ns.PANEL.b, a = a } end
 
 I.AddStep({
@@ -212,12 +162,10 @@ I.AddStep({
             return
         end
 
-        if type(db.blizzWindowSkinStyles) ~= "table" then db.blizzWindowSkinStyles = {} end
-        local styles = db.blizzWindowSkinStyles
-        for i = 1, #WINDOWS do
-            local key = WINDOWS[i]
-            if styles[key] ~= "blizzard" then styles[key] = "modern" end
-        end
+        -- Background Style "Custom Color", as its dropdown writes it: every
+        -- skinned window in the one color.
+        db.blizzWindowBackground = "custom"
+        db.blizzWindowLegacyBackgrounds = nil
         db.blizzWindowModernDefault = Color(ns.PANEL.a)
 
         db.tooltipBgColor = Color(1)
@@ -242,7 +190,7 @@ I.AddStep({
 --  frame type. Rounding needs a Solid, Glow or Shadow border, and Solid is
 --  what these modules default to.
 --
---  RETEST after an EllesmereUI update (read from 9.8.4): cornerRadius (0-16)
+--  RETEST after an EllesmereUI update (read from 10.0): cornerRadius (0-16)
 --  and cornerMask (bits 1 TL, 2 TR, 4 BL, 8 BR) on each unit's table in
 --  EllesmereUIUnitFrames (EUI_UnitFrames_Reload.lua; boss and the small
 --  frames always take theirs from a donor unit: their lookSource, else focus,

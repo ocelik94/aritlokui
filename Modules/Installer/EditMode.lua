@@ -22,7 +22,7 @@ local addonName, ns = ...
 --  Positions are offsets from screen points, so on another resolution a frame
 --  may sit a little differently.
 --
---  RETEST after an EllesmereUI update (read from 9.8.4, EllesmereUI_Profiles.lua
+--  RETEST after an EllesmereUI update (read from 10.0, EllesmereUI_Profiles.lua
 --  ApplyPresetEditMode, EllesmereUI_Uninstall.lua EditModeLayoutsForSave):
 --  ApplyPresetEditMode(layoutString, layoutName) returns true when applied;
 --  EditModeLayoutsForSave() returns Edit Mode's layout info with the presets

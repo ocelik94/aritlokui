@@ -21,10 +21,17 @@ local function WriteUnitFrames(ctx, g)
     -- frames' own strata ("Raise Cast Bar Strata (All)" in its options).
     uf.raiseCastbarStrata = false
 
+    -- EllesmereUI 10.0's dark mode switch writes it on every unit; all of
+    -- them follow the profile-wide switch above instead.
+    local all = { "player", "target", "focus", "pet", "targettarget", "focustarget", "boss" }
+    for i = 1, #all do
+        local u = uf[all[i]]
+        if type(u) == "table" then u.darkTheme = nil end
+    end
+
     local units = { "player", "target" }
     for i = 1, #units do
         local u = Sub(uf, units[i])
-        u.darkTheme = nil -- follow the profile-wide switch above
         u.healthBarTexture = nil
         u.showPortrait = false
         u.healthClassColored = true
@@ -32,13 +39,18 @@ local function WriteUnitFrames(ctx, g)
         u.customBgColor = { r = 0.05, g = 0.055, b = 0.065 }
         u.healthBarOpacity = 100
         u.gradientEnabled = false -- the overlays in Shade.lua do this job
+        -- A plain 1 px black edge, also after an EllesmereUI 10.0 theme
+        -- left a textured or class-colored one.
+        u.borderTexture = "solid"
+        u.borderClassColored = false
+        u.borderSizePx = nil
         u.borderSize = 1
         u.borderColor = { r = 0, g = 0, b = 0 }
     end
     -- Combo points for rogues. On Forever EllesmereUI keeps a rogue's class
     -- resource style apart from the other classes' and shows none until one
     -- is picked (foreverRogueClassPowerStyle, EUI_UnitFrames_StockStyles.lua
-    -- UF_ForeverCPStyle, read from 9.8.4): the same modern pips the other
+    -- UF_ForeverCPStyle, read from 10.0): the same modern pips the other
     -- classes get by default. A style picked in EllesmereUI's options is kept.
     local player = Sub(uf, "player")
     if player.foreverRogueClassPowerStyle == nil then player.foreverRogueClassPowerStyle = "modern" end
@@ -70,7 +82,7 @@ local function WriteUnitFrames(ctx, g)
     -- far too wide at this size and on top of the name, while the small
     -- health text below says the same. The status shows once, down there.
     -- (Custom content and <slot>CustomFormat: EUI_UnitFrames_Text.lua
-    -- ContentToZone, read from 9.8.4.)
+    -- ContentToZone, read from 10.0.)
     p.rightTextContent, p.rightTextSize, p.rightTextX, p.rightTextY = "custom", bigSize, -S(12), bigY
     p.rightTextCustomFormat = "[hp:pct]"
     p.leftTextClassColor, p.rightTextClassColor = true, false
