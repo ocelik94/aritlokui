@@ -34,7 +34,7 @@ local function StyleBar(b, g)
     b.borderClassColor = false
     -- Empty slots stay visible, so a bar is there to drag spells onto.
     -- EllesmereUI copies Blizzard's Edit Mode "Always Show Buttons" when it
-    -- first takes a bar over (EUI_ActionBars_Bars.lua, read from 10.0), and
+    -- first takes a bar over (EUI_ActionBars_Bars.lua, read from 10.2.3), and
     -- with it off a bar with no spells on it cannot be seen at all.
     b.alwaysShowButtons = true
 end

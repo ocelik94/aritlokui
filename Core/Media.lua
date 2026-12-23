@@ -97,8 +97,16 @@ function ns.GetFont()
     return path, flags
 end
 
--- Sets a font, falling back to the client font when the path is rejected.
+-- Sets EllesmereUI's global font, outline and (with no outline) its drop
+-- shadow, through its public EllesmereUI.ApplyModuleFont (PLUGINS_API.md,
+-- Fonts), so the text matches EllesmereUI's own. Falls back to the client
+-- font when the path is rejected or EllesmereUI is missing.
 function ns.SetFont(fontString, size)
+    local eui = _G.EllesmereUI
+    if type(eui) == "table" and type(eui.ApplyModuleFont) == "function" then
+        eui.ApplyModuleFont(fontString, nil, size)
+        if fontString:GetFont() then return end
+    end
     local path, flags = ns.GetFont()
     fontString:SetFont(path, size, flags)
     if not fontString:GetFont() then fontString:SetFont(STANDARD_TEXT_FONT, size, "") end

@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.1.2
+
+- Works with EllesmereUI 10.2.3, now the tested version
+- The installer and the first-run tour also wait for EllesmereUI's Simple Loot Council announcement (new in 10.2) instead of opening underneath it
+- AritlokUI's own texts (menu bar, tooltips, installer) use EllesmereUI's font and drop shadow the way EllesmereUI draws them
+- Target frame: buffs and debuffs stay two stacks even when EllesmereUI's "Anchor Debuffs with Buffs" was switched on
+- Nameplate quest text is moved with EllesmereUI's own setting logic
+- Short names also reach a pet frame switched on during play
+- Menu bar: Cooking, Fishing and First Aid get their own buttons next to the professions (EllesmereUI's Secondary Professions block; right-click lights a campfire). This replaces AritlokUI's right-click on the profession buttons and its setting
+
+Run `/aui install` again to apply these.
+
 ## 1.1.1
 
 - Works with EllesmereUI 10.0, now the tested version (no more red cross in the installer)

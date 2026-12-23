@@ -5,7 +5,7 @@ local addonName, ns = ...
 --  event frame with its handler table, and the combat queue.
 -------------------------------------------------------------------------------
 
-ns.VERSION = "1.1.1"
+ns.VERSION = "1.1.2"
 ns.TAG = "|cff18a8ffAritlok|r|cffffffffUI|r"
 
 -- Interface number this addon was written against. RETEST when the TOC number
@@ -79,7 +79,7 @@ end
 --  Defaults only. AritlokUIDB itself is read and created inside ADDON_LOADED.
 -------------------------------------------------------------------------------
 ns.defaults = {
-    schema = 7,
+    schema = 8,
     theme = "gradient", -- "gradient" | "dark"
     shade = {
         enabled = true,
@@ -100,7 +100,6 @@ ns.defaults = {
         showRested = true, -- rested experience on the XP bar
         repAtMax = true, -- the watched faction's reputation at max level
         clock24 = true,
-        profRightClick = true, -- right-click the profession buttons: First Aid, Cooking
     },
     -- AFK screen (Modules/AFK.lua).
     afk = {
@@ -213,24 +212,43 @@ end)
 -------------------------------------------------------------------------------
 --  EllesmereUI's own login windows
 --  True while one of them is up or due: its setup wizard (a full-screen
---  window on a fresh install, a new profile or a resumed setup) or its
---  one-time 10.0 announcement, whose dimmer covers the screen and takes the
+--  window on a fresh install, a new profile or a resumed setup) or one of its
+--  one-time announcements, whose dimmer covers the screen and takes the
 --  clicks. The installer window and the tour wait for them.
 --
---  RETEST after an EllesmereUI update (read from 10.0): _firstInstallPending,
---  _setupWizardDue, _styleChoicePending and EllesmereUIDB.setupWizardPending
---  (EllesmereUI_SetupWizard.lua), _release10IntroPending and the frame
---  EUIRelease10IntroDimmer (EllesmereUI_Release10Popup.lua).
+--  RETEST after an EllesmereUI update (read from 10.2.3): the flags below are
+--  the ones EllesmereUI's own conflict check waits on (EllesmereUI.lua, the
+--  C_Timer.After(2) at the end) plus the setup wizard's
+--  (EllesmereUI_SetupWizard.lua). The dimmers are "<popup name>Dimmer"
+--  (EllesmereUI_Popups.lua BuildPopupShell); a preview shows one without
+--  setting its flag. Retired popups stay listed: harmless, and an older 10.x
+--  still has them.
 -------------------------------------------------------------------------------
+local EUI_WINDOW_FLAGS = {
+    "_firstInstallPending",
+    "_setupWizardDue",
+    "_styleChoicePending",
+    "_slcIntroPending", -- Simple Loot Council announcement (10.2)
+    "_release10IntroPending", -- 10.0 announcement, retired in 10.2
+    "_kickTrackerIntroPending",
+    "_launchVideoIntroPending",
+}
+local EUI_DIMMERS = { "EUISLCIntroDimmer", "EUIRelease10IntroDimmer" }
+
 function ns.EllesmereUIWindowDue()
     local eui = _G.EllesmereUI
     if type(eui) == "table" then
-        if eui._firstInstallPending or eui._setupWizardDue or eui._styleChoicePending or eui._release10IntroPending then return true end
+        for i = 1, #EUI_WINDOW_FLAGS do
+            if eui[EUI_WINDOW_FLAGS[i]] then return true end
+        end
     end
     local db = _G.EllesmereUIDB
     if type(db) == "table" and db.setupWizardPending then return true end
-    local dimmer = _G.EUIRelease10IntroDimmer
-    return type(dimmer) == "table" and dimmer.IsShown and dimmer:IsShown() or false
+    for i = 1, #EUI_DIMMERS do
+        local dimmer = _G[EUI_DIMMERS[i]]
+        if type(dimmer) == "table" and dimmer.IsShown and dimmer:IsShown() then return true end
+    end
+    return false
 end
 
 -------------------------------------------------------------------------------
@@ -322,6 +340,13 @@ ns.On("ADDON_LOADED", function(loaded)
         saved.healerBefore = nil
         saved.schema = 7
     end
+    if saved.schema == 7 then
+        -- Schema 8: the right-click on the profession buttons is gone;
+        -- EllesmereUI's Secondary Professions block on the menu bar opens
+        -- First Aid and Cooking instead.
+        if type(saved.bar) == "table" then saved.bar.profRightClick = nil end
+        saved.schema = 8
+    end
     ns.db = MergeDefaults(AritlokUIDB, ns.defaults)
     eventFrame:UnregisterEvent("ADDON_LOADED")
     handlers["ADDON_LOADED"] = nil
@@ -377,9 +402,6 @@ function ns.Probe()
         "UnitIsAFK",
         "MoveViewLeftStart",
         "MoveViewLeftStop",
-        "C_TradeSkillUI.OpenTradeSkill",
-        "C_TradeSkillUI.CloseTradeSkill",
-        "C_TradeSkillUI.GetBaseProfessionInfo",
         "UnitXP",
         "UnitXPMax",
         "UnitGUID",

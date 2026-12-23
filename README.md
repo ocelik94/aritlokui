@@ -46,7 +46,7 @@
 - **Compact bags** - EllesmereUI's compact view, opening as one bag
 - **Clean center layout** - player and target frames either side of a free center, with the power bar and cooldown manager in between
 - **Compact action bars** - three rows at the bottom center, two side blocks, and a mouse-over bar next to chat
-- **Menu bar** - a slim strip along the bottom edge with a fading backdrop: micro menu, a long experience bar with rested experience and kills / quests to level on hover (your watched reputation at max level), durability, clock, professions, gold, free bag slots and performance; right-click the professions for First Aid and Cooking
+- **Menu bar** - a slim strip along the bottom edge with a fading backdrop: micro menu, a long experience bar with rested experience and kills / quests to level on hover (your watched reputation at max level), durability, clock, professions (Cooking, Fishing and First Aid as well), gold, free bag slots and performance
 - **First-run tour** - a few short steps after installing point out the parts that are easy to miss
 - **Tidy screen edges** - chat bottom left; minimap, quest tracker, tooltip and damage / healing meters down the right
 - **Loot feed** - loot, money, reputation and skill-ups as short, fading rows beside the meters (EllesmereUI's own Loot Feed)
@@ -67,7 +67,7 @@
 
 ### Required AddOns
 
-- [EllesmereUI](https://github.com/EllesmereGaming/EllesmereUI) 10.x (tested with 10.0)
+- [EllesmereUI](https://github.com/EllesmereGaming/EllesmereUI) 10.x (tested with 10.2.3)
 
 AritlokUI styles and arranges these EllesmereUI modules, so keep them enabled:
 
@@ -157,7 +157,6 @@ Before tagging, update `## Version:` in `AritlokUI.toc`, `ns.VERSION` in `Core/C
 | `Modules/XPGains.lua` | experience per kill and per quest, for the XP bar tooltip |
 | `Modules/RestedXP.lua` | the theme registered with RestedXP Guides |
 | `Modules/BugSack.lua` | the AritlokUI look for BugSack's window |
-| `Modules/Professions.lua` | right-click on the menu bar's profession buttons |
 | `Modules/Names.lua` | shorter names on the unit frames |
 | `Modules/AFK.lua` | the AFK screen |
 | `Modules/Tour.lua` | the first-run tour |

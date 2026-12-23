@@ -118,7 +118,7 @@ I.AddStep({
 --  the window color. The feed is only switched off again by this installer if
 --  it was this installer that switched it on (AritlokUIDB.lootFeedOn).
 --
---  RETEST after an EllesmereUI update (read from 10.0,
+--  RETEST after an EllesmereUI update (read from 10.2.3,
 --  EllesmereUIForeverEssentials_LootFeed.lua and its Feature kit in
 --  EllesmereUIForeverEssentials.lua): enabled, items, money, reputation,
 --  currency, skills, style ("BAR"), width, rowHeight, maxRows, duration, grow,

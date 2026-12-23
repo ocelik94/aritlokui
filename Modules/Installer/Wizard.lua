@@ -1203,13 +1203,13 @@ end
 -- them done, and this installer copies a profile instead of importing one.
 local offered = false
 -- EllesmereUI's own first-run windows come first: its setup wizard (which
--- ends in a reload) and its one-time 10.0 announcement (ns.EllesmereUIWindowDue,
+-- ends in a reload) and its one-time announcements (ns.EllesmereUIWindowDue,
 -- Core.lua). While one is due this window waits: it checks again every few
 -- seconds and opens once they are done, which may be a login later. The
 -- installer also needs the profile data EllesmereUI only writes after that
 -- first run.
 --
--- RETEST after an EllesmereUI update (read from 10.0,
+-- RETEST after an EllesmereUI update (read from 10.2.3,
 -- EllesmereUI_SetupWizard.lua): EllesmereUIDB.styleChoicePending is still
 -- read for a setup left half done.
 local function EllesmereUIFirstRunDue()

@@ -9,14 +9,14 @@ local addonName, ns = ...
 --
 --  EllesmereUI has no name format like this (its Abbreviated shortens the
 --  first words, its Character Count cuts without a dot), and no way to add a
---  text tag. So this is the second place, after Professions.lua, that reaches
---  into frames EllesmereUI built: a post-hook (hooksecurefunc) on the text
+--  text tag. So this is the one place that reaches into frames EllesmereUI
+--  built: a post-hook (hooksecurefunc) on the text
 --  strings of those frames. After EllesmereUI has drawn a text, a name in it
 --  is swapped for the short form. Only a text holding the unit's whole name
 --  is touched; a secret name or text is left as it is. The frames are not
 --  protected and nothing is hooked on EllesmereUI itself.
 --
---  RETEST after an EllesmereUI update (read from 10.0): the frames are named
+--  RETEST after an EllesmereUI update (read from 10.2.3): the frames are named
 --  "EllesmereUIUnitFrames_<Unit>" (EUI_UnitFrames_Init.lua, SpawnUnitFrame:
 --  Player, Target, Focus, Pet, TargetTarget, FocusTarget, Boss1-5), their text
 --  strings are frame.LeftText / RightText / CenterText / ExtraText
@@ -113,3 +113,5 @@ ns.On("PLAYER_LOGIN", function()
 end)
 ns.On("PLAYER_TARGET_CHANGED", Scan)
 ns.On("PLAYER_FOCUS_CHANGED", Scan)
+-- EllesmereUI builds the pet frame when it is switched on, without a reload.
+ns.On("UNIT_PET", Scan)

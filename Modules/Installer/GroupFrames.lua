@@ -11,7 +11,7 @@ local addonName, ns = ...
 --  health color mode). Nameplates have no dark mode, so they keep their
 --  reaction colors in both themes.
 --
---  RETEST after an EllesmereUI update (read from 10.0): both modules keep
+--  RETEST after an EllesmereUI update (read from 10.2.3): both modules keep
 --  their settings flat in their own table under the profile's addons.
 --    EllesmereUIRaidFrames (EllesmereUIRaidFrames.lua, defaults ~l.333-845):
 --      healthBarTexture, healthBarOpacity, healthColorMode ("class" | "dark"
@@ -26,7 +26,8 @@ local addonName, ns = ...
 --      (EUI_Nameplates_Overlays.lua), questTextSlot, classificationSlot
 --      (default "topleft"), classificationHideQuest,
 --      replaceQuestIconWithObjective (EUI_Nameplates_Layout.lua Legacy,
---      QuestTextSlot), showClassPower, classPowerPos ("bottom" | "top"),
+--      QuestTextSlot; NP_MaterializeQuestText on the module's namespace,
+--      EllesmereUI._ModuleNS.EllesmereUINameplates), showClassPower, classPowerPos ("bottom" | "top"),
 --      classPowerShape, classPowerClassColors, classPowerBorder(Size, Color)
 --      (EUI_Nameplates_ClassPower.lua; Forever: rogue and druid only).
 --  Textures are stored as "sm:<LibSharedMedia name>", which both resolve
@@ -85,9 +86,14 @@ local function WriteNameplates(ctx)
     -- slot on the bar's top-left corner, where it runs into the centered
     -- name, so it moves to the right of the bar. Unset questTextSlot is
     -- EllesmereUI's legacy reading (Replace Quest Icon on, Quest Indicator
-    -- on in a slot); it is written out the way EllesmereUI does it
-    -- (NP_MaterializeQuestText), with the quest icon half switched off.
-    -- Text in another slot, or switched off, is kept.
+    -- on in a slot); EllesmereUI's own NP_MaterializeQuestText writes it out,
+    -- with the quest icon half switched off. The copy below is only for when
+    -- that function cannot be reached. Text in another slot, or switched off,
+    -- is kept.
+    local npNS = ctx.eui._ModuleNS and ctx.eui._ModuleNS.EllesmereUINameplates
+    if np.questTextSlot == nil and type(npNS) == "table" and type(npNS.NP_MaterializeQuestText) == "function" then
+        pcall(npNS.NP_MaterializeQuestText, np)
+    end
     local questSlot = np.questTextSlot
     if questSlot == nil then
         local legacy = np.replaceQuestIconWithObjective ~= false and np.classificationSlot ~= "none" and not np.classificationHideQuest
@@ -145,7 +151,7 @@ I.AddStep({
 --  The values it replaces are kept (AritlokUIDB.groupsBefore) and put back
 --  when Left is chosen again and the installer runs.
 --
---  RETEST after an EllesmereUI update (read from 10.0):
+--  RETEST after an EllesmereUI update (read from 10.2.3):
 --    raid: unlockPos {point, relPoint, x, y} on UIParent, the TOP LEFT of the
 --      20-player footprint (EUI_RaidFrames_Reload.lua _RFBaseTopLeft);
 --      frameWidth, frameHeight, unitGrowth, groupGrowth.

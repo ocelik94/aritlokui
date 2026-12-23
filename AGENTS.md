@@ -58,7 +58,7 @@ These are not style preferences. Breaking one produces errors or "Interface acti
 | `Modules/Shade.lua` | gradient overlays on EllesmereUI's unit frame bars |
 | `Modules/InfoBar.lua` | menu bar backdrop and the long experience bar |
 | `Modules/RestedXP.lua` | theme registered with RestedXP Guides (through its own theme list) |
-| `Modules/Professions.lua` | right-click on the menu bar's profession buttons (First Aid, Cooking) |
+| `Modules/Names.lua` | shorter names on EllesmereUI's unit frames (a post-hook on their text strings) |
 | `Modules/AFK.lua` | AFK screen (UIParent alpha, a frame on WorldFrame, camera turn) |
 | `Modules/Tour.lua` | first-run tour (highlights placed at a target's screen position, never anchored to it) |
 | `Modules/Options.lua` | settings page, `/aui` command, addon compartment entry |
@@ -129,6 +129,6 @@ python3 scripts/check.py
 
 - **Do not commit, tag or push unless asked.**
 - **Do not add dependencies or libraries.** EllesmereUI embeds LibStub and LibSharedMedia; use those through it.
-- **Do not hook or replace EllesmereUI's functions.** Fields starting with `_` on its tables are internal; the one this addon uses (`_ModuleNS`, for the menu bar) is checked at every step, and the menu bar is simply left out when it is missing. The single exception to "do not hook" is `Modules/Professions.lua`, which post-hooks the click of EllesmereUI's two profession buttons and clears their right-click attribute outside combat; do not add more.
+- **Do not hook or replace EllesmereUI's functions.** Fields starting with `_` on its tables are internal; the one this addon uses (`_ModuleNS`, the module registry: DataBars for the menu bar, RaidFrames for `Shade.lua`, Nameplates for the quest text) is checked at every use, and the feature is simply left out when it is missing. The single exception to "do not hook" is `Modules/Names.lua`, which post-hooks the `SetFormattedText` of the text strings on EllesmereUI's unit frames (never an EllesmereUI function); do not add more.
 - **Fonts and textures** have to be `.tga` / `.ttf` / `.otf` with power-of-two texture sizes, and anything bundled needs a license that allows it. The Monaspace license file sits next to the fonts.
 - **Scope:** this addon targets Forever only. Do not add other game versions or TOC files.

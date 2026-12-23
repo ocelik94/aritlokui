@@ -114,17 +114,10 @@ L["Switch on what should be hidden while you are out of combat. It shows again i
 L["AritlokUI can adjust other addons so they match."] = "AritlokUI kann andere Addons anpassen, damit sie zum Rest passen."
 L["Its quest tracker replaces EllesmereUI's."] = "Seine Questverfolgung ersetzt die von EllesmereUI."
 L["Guide window in the AritlokUI theme."] = "Guide-Fenster im AritlokUI-Design."
-L["PROFESSIONS"] = "BERUFE"
-L["Right-click for First Aid and Cooking"] = "Rechtsklick für Erste Hilfe und Kochkunst"
-L["Right-click the first profession on the menu bar for First Aid, the second for Cooking."] =
-    "Rechtsklick auf den ersten Beruf in der Menüleiste öffnet Erste Hilfe, auf den zweiten Kochkunst."
 L["One window color"] = "Eine Fensterfarbe"
 L["Bags, windows and tooltips in one dark color."] = "Taschen, Fenster und Tooltips in einer dunklen Farbe."
 L["one window color"] = "eine Fensterfarbe"
 L["window color"] = "Fensterfarbe"
-L["Open %s"] = "%s öffnen"
-L["First Aid"] = "Erste Hilfe"
-L["Cooking"] = "Kochkunst"
 L["Player, target, party, raid and nameplates."] = "Spieler, Ziel, Gruppe, Schlachtzug und Namensplaketten."
 L["party and raid frames"] = "Gruppen- und Schlachtzugsfenster"
 L["party and raid frames (EllesmereUI Raid Frames is not loaded)"] =
@@ -168,8 +161,8 @@ L["Reputation at max level"] = "Ruf auf Höchststufe"
 L["At max level the bar shows the faction you watch in the reputation window."] =
     "Auf Höchststufe zeigt die Leiste die Fraktion, die du im Ruffenster beobachtest."
 L["Menu bar"] = "Menüleiste"
-L["Micro menu, durability, free bag slots, professions, gold and the clock. Right-click a profession for First Aid or Cooking. Hover the experience bar for rested experience; at max level it shows your watched reputation."] =
-    "Mikromenü, Haltbarkeit, freie Taschenplätze, Berufe, Gold und die Uhr. Rechtsklick auf einen Beruf öffnet Erste Hilfe oder Kochkunst. Fahre über die Erfahrungsleiste für den Erholungsbonus; auf Höchststufe zeigt sie deinen beobachteten Ruf."
+L["Micro menu, durability, free bag slots, professions with Cooking, Fishing and First Aid, gold and the clock. Hover the experience bar for rested experience; at max level it shows your watched reputation."] =
+    "Mikromenü, Haltbarkeit, freie Taschenplätze, Berufe mit Kochkunst, Angeln und Erster Hilfe, Gold und die Uhr. Fahre über die Erfahrungsleiste für den Erholungsbonus; auf Höchststufe zeigt sie deinen beobachteten Ruf."
 L["Side bar"] = "Seitenleiste"
 L["Twelve more action buttons next to the chat. They only show while the mouse is over them."] =
     "Zwölf weitere Aktionstasten neben dem Chat. Sie erscheinen nur, solange die Maus darüber ist."

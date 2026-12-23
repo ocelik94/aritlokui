@@ -50,7 +50,7 @@ local function WriteUnitFrames(ctx, g)
     -- Combo points for rogues. On Forever EllesmereUI keeps a rogue's class
     -- resource style apart from the other classes' and shows none until one
     -- is picked (foreverRogueClassPowerStyle, EUI_UnitFrames_StockStyles.lua
-    -- UF_ForeverCPStyle, read from 10.0): the same modern pips the other
+    -- UF_ForeverCPStyle, read from 10.2.3): the same modern pips the other
     -- classes get by default. A style picked in EllesmereUI's options is kept.
     local player = Sub(uf, "player")
     if player.foreverRogueClassPowerStyle == nil then player.foreverRogueClassPowerStyle = "modern" end
@@ -82,7 +82,7 @@ local function WriteUnitFrames(ctx, g)
     -- far too wide at this size and on top of the name, while the small
     -- health text below says the same. The status shows once, down there.
     -- (Custom content and <slot>CustomFormat: EUI_UnitFrames_Text.lua
-    -- ContentToZone, read from 10.0.)
+    -- ContentToZone, read from 10.2.3.)
     p.rightTextContent, p.rightTextSize, p.rightTextX, p.rightTextY = "custom", bigSize, -S(12), bigY
     p.rightTextCustomFormat = "[hp:pct]"
     p.leftTextClassColor, p.rightTextClassColor = true, false
@@ -112,6 +112,9 @@ local function WriteUnitFrames(ctx, g)
     local auraLift = S(40)
     t.buffAnchor, t.buffOffsetX, t.buffOffsetY = "topleft", 0, auraLift
     t.debuffAnchor, t.debuffOffsetX, t.debuffOffsetY = "topright", 0, auraLift
+    -- Two stacks: EllesmereUI's "Anchor Debuffs with Buffs" (and the reverse)
+    -- would put both on one anchor (EUI_UnitFrames_AuraContainers.lua MergeLead).
+    t.buffAnchorDebuffs, t.debuffAnchorBuffs = nil, nil
 
     -- Power bars detached from the frames. EllesmereUI hangs a detached bar
     -- from the health bar's bottom edge, 15 below it, plus powerX / powerY.

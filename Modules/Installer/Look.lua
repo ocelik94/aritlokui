@@ -51,7 +51,7 @@ I.AddStep({
 -- EllesmereUI.SetActiveProfileAccent(custom, useClass) stores the choice in
 -- the ACTIVE profile (euiAccent.custom / euiAccent.useClass; useClass wins
 -- over custom, so it is passed as false for a fixed color) and applies
--- nothing by itself; RefreshAccent repaints live. Read from 10.0,
+-- nothing by itself; RefreshAccent repaints live. Read from 10.2.3,
 -- EllesmereUI_UICore.lua.
 function I.ApplyAccent(eui)
     if type(eui) ~= "table" or not (eui.SetActiveProfileAccent and eui.RefreshAccent) then return false end
@@ -142,7 +142,7 @@ I.AddStep({
 --  level of EllesmereUIDB, shared by every profile), like the UI scale; the
 --  bag settings are synced across profiles by EllesmereUI.
 --
---  RETEST after an EllesmereUI update (read from 10.0): blizzWindowBackground
+--  RETEST after an EllesmereUI update (read from 10.2.3): blizzWindowBackground
 --  ("eui" | "custom") and blizzWindowLegacyBackgrounds (per-window leftovers
 --  of 9.x, cleared) as the Window Skins page's Background Style writes them
 --  (EUI_BlizzardSkin_Options.lua), read by BlizzWindowCustomBackground
@@ -190,7 +190,7 @@ I.AddStep({
 --  frame type. Rounding needs a Solid, Glow or Shadow border, and Solid is
 --  what these modules default to.
 --
---  RETEST after an EllesmereUI update (read from 10.0): cornerRadius (0-16)
+--  RETEST after an EllesmereUI update (read from 10.2.3): cornerRadius (0-16)
 --  and cornerMask (bits 1 TL, 2 TR, 4 BL, 8 BR) on each unit's table in
 --  EllesmereUIUnitFrames (EUI_UnitFrames_Reload.lua; boss and the small
 --  frames always take theirs from a donor unit: their lookSource, else focus,

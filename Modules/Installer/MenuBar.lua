@@ -4,20 +4,58 @@ local addonName, ns = ...
 --  Installer step: the menu bar.
 --  Built by EllesmereUI's DataBars module from its own "Bottom Info Bar"
 --  template: icon micro menu, durability, clock, professions, gold, FPS,
---  latency and travel, plus its Bags block for the free bag slots. It is only restyled here (no background of its own, so
---  the fade in InfoBar.lua shows through), and its fixed-length XP block is
---  swapped for the longer bar InfoBar.lua draws.
+--  latency and travel, plus two of its blocks the template leaves out:
+--  Secondary Professions (Cooking, Fishing, First Aid) after the professions,
+--  and Bags (free bag slots) after gold. It is only restyled here (no
+--  background of its own, so the fade in InfoBar.lua shows through), and its
+--  fixed-length XP block is swapped for the longer bar InfoBar.lua draws.
 --
 --  RETEST after an EllesmereUI update: the module publishes its functions
 --  only through EllesmereUI._ModuleNS, an internal registry, so every step is
---  checked and a miss just leaves the menu bar out. Read from 10.0:
+--  checked and a miss just leaves the menu bar out. Read from 10.2.3:
 --  CreateBar, AddBlock(barId, type) (appends and returns the block),
---  GetProfile; the Bags block's settings value ("free" | "used" |
---  "freeTotal" | "usedTotal"), showIcon, lowThreshold.
+--  GetProfile; block types "profession2" (Blocks/Profession.lua: left-click
+--  opens one, right-click lights a Basic Campfire) and "bags", whose settings
+--  are value ("free" | "used" | "freeTotal" | "usedTotal"), showIcon,
+--  lowThreshold; the block look keys align, textXOff, useIconAccentColor,
+--  iconColor and contentGapL / contentGapR (the "bottom" template).
 -------------------------------------------------------------------------------
 
 local I = ns.Installer
 local DATABAR_NAME = "Aritlok Bar"
+
+-- The bar's first block of a type, and its index.
+local function Find(blocks, kind)
+    for i = 1, #blocks do
+        local block = blocks[i]
+        if type(block) == "table" and block.type == kind then return block, i end
+    end
+    return nil
+end
+
+-- A block of `kind` right after the last block of `after`: the bar's own
+-- when it has one, otherwise added through EllesmereUI (at the end, on a bar
+-- without `after`; one already there then stays where it is). Returns the
+-- block, or nil when it could not be added.
+local function Place(mod, cfg, kind, after)
+    local blocks = cfg.blocks
+    local block, at = Find(blocks, kind)
+    if not block and type(mod.AddBlock) == "function" and type(cfg.id) == "number" then
+        local ok, added = pcall(mod.AddBlock, cfg.id, kind)
+        if ok and type(added) == "table" and blocks[#blocks] == added then
+            block, at = added, #blocks
+        end
+    end
+    if not block then return nil end
+    table.remove(blocks, at)
+    local to
+    for i = 1, #blocks do
+        local b = blocks[i]
+        if type(b) == "table" and b.type == after then to = i + 1 end
+    end
+    table.insert(blocks, to or at, block)
+    return block
+end
 
 local function Write(ctx)
     local registry = ctx.eui._ModuleNS
@@ -72,32 +110,25 @@ local function Write(ctx)
                 end
             end
         end
+        -- Cooking, Fishing and First Aid, right after the two primary
+        -- professions and in their look: EllesmereUI's Secondary Professions
+        -- block. A click opens one; right-click lights a Basic Campfire.
+        local second = Place(mod, cfg, "profession2", "profession")
+        if second then
+            local primary = Find(cfg.blocks, "profession")
+            second.contentGapL, second.contentGapR = 40, 40
+            second.align, second.textXOff = "LEFT", 0
+            second.useIconAccentColor = true
+            if primary and type(primary.iconColor) == "table" then
+                local c = primary.iconColor
+                second.iconColor = { r = c.r, g = c.g, b = c.b }
+            end
+        end
         -- Free bag slots, right after gold: EllesmereUI's own Bags block
         -- (Blocks/Bags.lua), counting the bags that take ordinary loot. The
         -- number turns red below a few free slots; a click opens the bags.
-        -- Added when the bar has none; one already there is restyled and
-        -- moved next to gold (or to the end, on a bar without gold).
-        local bags, bagsAt
-        for i = 1, #cfg.blocks do
-            local block = cfg.blocks[i]
-            if type(block) == "table" and block.type == "bags" then
-                bags, bagsAt = block, i
-            end
-        end
-        if not bags and type(mod.AddBlock) == "function" and type(cfg.id) == "number" then
-            local ok, added = pcall(mod.AddBlock, cfg.id, "bags")
-            if ok and type(added) == "table" and cfg.blocks[#cfg.blocks] == added then
-                bags, bagsAt = added, #cfg.blocks
-            end
-        end
+        local bags = Place(mod, cfg, "bags", "gold")
         if bags then
-            table.remove(cfg.blocks, bagsAt)
-            local at = #cfg.blocks + 1
-            for i = 1, #cfg.blocks do
-                local block = cfg.blocks[i]
-                if type(block) == "table" and block.type == "gold" then at = i + 1 end
-            end
-            table.insert(cfg.blocks, at, bags)
             bags.contentGapL, bags.contentGapR = 40, 40
             if type(bags.settings) ~= "table" then bags.settings = {} end
             bags.settings.value = "free"

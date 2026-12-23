@@ -10,7 +10,7 @@ local addonName, ns = ...
 --  bar) are secure frames. The tour only starts out of combat and ends when
 --  combat starts.
 --
---  RETEST after an EllesmereUI update (read from 10.0): the side bar is
+--  RETEST after an EllesmereUI update (read from 10.2.3): the side bar is
 --  EllesmereUI's action bar frame "EABBar_Bar6"
 --  (EUI_ActionBars_Bars.lua: "EABBar_" .. key).
 -------------------------------------------------------------------------------
@@ -43,7 +43,7 @@ local function BuildSteps()
     if db.bar.enabled then
         list[#list + 1] = {
             title = "Menu bar",
-            text = "Micro menu, durability, free bag slots, professions, gold and the clock. Right-click a profession for First Aid or Cooking. Hover the experience bar for rested experience; at max level it shows your watched reputation.",
+            text = "Micro menu, durability, free bag slots, professions with Cooking, Fishing and First Aid, gold and the clock. Hover the experience bar for rested experience; at max level it shows your watched reputation.",
             target = function()
                 local h = ns.InfoBarHeight()
                 if db.bar.position == "TOP" then return 0, UIParent:GetHeight() - h, UIParent:GetWidth(), h end
@@ -245,7 +245,7 @@ ns.On("PLAYER_ENTERING_WORLD", function()
     local db = ns.db
     if not db or not db.installed or db.tourSeen then return end
     -- After EllesmereUI has placed its bars, and once its own login windows
-    -- (setup wizard, 10.0 announcement) are closed.
+    -- (setup wizard, one-time announcements) are closed.
     if not (C_Timer and C_Timer.After) then return end
     local tries = 0
     local function Try()
